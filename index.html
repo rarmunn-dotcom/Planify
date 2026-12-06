@@ -2502,7 +2502,7 @@ function renderHome(h) {
       <div class="hfacts3" ${map ? "" : 'style="grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"'}>${facts.map(([k, b, v]) => `<div class="hfact"><span class="eyebrow">${esc(k)}</span><b>${esc(b)}</b><span>${esc(v)}</span></div>`).join("")}</div></div>`;
   if (mine.length) html += `<div class="trows">${mine.map(t => topicRow(h, t)).join("")}</div>`;
   html += `</section>`;
-  if (rest.length) html += `<section class="rest-sec" aria-labelledby="h-rest"><h2 id="h-rest">What else the documents cover</h2><p class="smallnote">The rest of what the documents cover. None of this is specific to your address.</p><div class="trows">${rest.map(t => topicRow(h, t)).join("")}</div></section>`;
+  if (rest.length) html += `<section class="rest-sec" aria-labelledby="h-rest"><h2 id="h-rest">What else the documents cover</h2><p class="smallnote">The rest of what the documents cover. None of this is specific to your address.</p><div class="trows">${rest.map(t => topicRow(null, t)).join("")}</div></section>`;
   box.innerHTML = html;
 }
 function forHome(t) {
